@@ -1,0 +1,35 @@
+# Versões: no servidor de geração e treino, congele com `pip freeze > requirements.lock.txt`
+# depois de instalar, e guarde o arquivo junto com os resultados.
+
+# === PyTorch e grafos (instale o torch conforme a versão de CUDA do servidor) ===
+torch
+torchvision
+torch_geometric
+torch_scatter
+
+# === Manipulação de dados e imagens ===
+numpy
+pandas<3               # o pandas 3.0 quebra o tests/test_train_pipeline.py (dtype 'str')
+Pillow
+scipy
+scikit-image
+scikit-learn
+opencv-python-headless  # versão headless: o servidor não tem interface gráfica
+
+# === CLIP ===
+transformers==4.57.6    # versão usada no servidor; a 5.x muda o retorno de get_text_features
+
+# === Utilitários ===
+PyYAML
+tqdm
+psutil
+
+# === Inspeção visual (scripts/inspect_graphs.py) e planilha de contagem (scripts/planilha_inspecao.py) ===
+gradio
+openpyxl
+
+# === Figuras da análise (scripts/analyze.py); sem ele, as tabelas saem e as figuras são puladas ===
+matplotlib
+
+# === Superpixels: DISF ===
+# Não está no PyPI. Instale a partir da pasta DISF/ deste repositório (ver DISF/README).

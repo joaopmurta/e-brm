@@ -1,0 +1,8 @@
+checagem,quantidade
+vazamento entre train e test,537
+vazamento entre test e validation,194
+vazamento entre train e validation,490
+imagens distintas em images/,106959
+imagens distintas na união dos splits,106959
+conteúdo de images/ ausente dos splits,0
+conteúdo dos splits ausente de images/,0

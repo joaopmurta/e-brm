@@ -1,0 +1,4 @@
+conjunto,n_imagens,cobertas_dior,pct_cobertas_dior,pct_cobertas_dior_em_objeto_central,cobertas_coco,pct_cobertas_coco,pct_cobertas_coco_em_objeto_central
+dataset filtrado,106586,54862,51.47,79.55,37443,35.13,56.19
+subset 500,23000,11735,51.02,79.31,7982,34.7,55.65
+subset 110,5060,2581,51.01,78.96,1764,34.86,55.72

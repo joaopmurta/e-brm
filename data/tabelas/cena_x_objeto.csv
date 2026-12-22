@@ -1,0 +1,386 @@
+Scene Class,# images,# images (subset 500),# images (subset 110),Object Class,# In Image,# In Image (subset 500),# In Image (subset 110)
+airplane,1757,500,110,airplane,1757,500,110
+airplane,1757,500,110,airport,729,199,43
+airplane,1757,500,110,bare soil,91,16,2
+airplane,1757,500,110,buildings,560,150,29
+airplane,1757,500,110,cars,268,66,12
+airplane,1757,500,110,grass,207,53,12
+airplane,1757,500,110,pavement,1757,500,110
+airplane,1757,500,110,runway,80,19,2
+airplane,1757,500,110,trees,59,20,2
+airport,2185,500,110,airplane,544,121,27
+airport,2185,500,110,airport,1747,413,88
+airport,2185,500,110,bare soil,1704,403,91
+airport,2185,500,110,buildings,1935,443,93
+airport,2185,500,110,field,653,160,32
+airport,2185,500,110,grass,1770,403,85
+airport,2185,500,110,pavement,2185,500,110
+airport,2185,500,110,runway,2175,497,109
+airport,2185,500,110,trees,1105,234,44
+airport,2185,500,110,water,395,83,20
+bareland,1500,500,110,bare soil,1493,494,108
+bareland,1500,500,110,buildings,132,45,8
+bareland,1500,500,110,cars,42,10,2
+bareland,1500,500,110,grass,135,43,10
+bareland,1500,500,110,pavement,54,18,6
+bareland,1500,500,110,road,97,37,6
+bareland,1500,500,110,trees,56,12,1
+baseball_diamond,2002,500,110,bare soil,1965,485,107
+baseball_diamond,2002,500,110,baseball diamond,1996,499,110
+baseball_diamond,2002,500,110,buildings,1331,343,83
+baseball_diamond,2002,500,110,cars,386,107,26
+baseball_diamond,2002,500,110,grass,1998,499,110
+baseball_diamond,2002,500,110,parking lot,400,110,27
+baseball_diamond,2002,500,110,road,1536,382,91
+baseball_diamond,2002,500,110,trees,1680,425,94
+basketball_court,2885,500,110,bare soil,288,59,10
+basketball_court,2885,500,110,basketball court,2885,500,110
+basketball_court,2885,500,110,buildings,1448,250,56
+basketball_court,2885,500,110,cars,636,106,28
+basketball_court,2885,500,110,grass,787,157,28
+basketball_court,2885,500,110,pavement,1079,190,41
+basketball_court,2885,500,110,road,1274,215,47
+basketball_court,2885,500,110,trees,2000,362,85
+beach,2276,500,110,beach,2261,498,110
+beach,2276,500,110,buildings,257,51,15
+beach,2276,500,110,sand,2273,500,110
+beach,2276,500,110,sea,2275,500,110
+beach,2276,500,110,ships,352,76,17
+beach,2276,500,110,trees,1370,297,67
+beach,2276,500,110,water,2276,500,110
+bridge,2499,500,110,bare soil,2014,397,87
+bridge,2499,500,110,bridge,2499,500,110
+bridge,2499,500,110,buildings,1175,247,53
+bridge,2499,500,110,cars,1983,403,90
+bridge,2499,500,110,grass,2023,405,92
+bridge,2499,500,110,pavement,2497,499,110
+bridge,2499,500,110,road,2498,500,110
+bridge,2499,500,110,ships,586,111,18
+bridge,2499,500,110,trees,2391,477,106
+bridge,2499,500,110,water,2490,500,110
+chaparral,2499,500,110,chaparral,2499,500,110
+chaparral,2499,500,110,sand,2384,480,104
+cloud,978,500,110,bare soil,343,171,38
+cloud,978,500,110,buildings,103,58,17
+cloud,978,500,110,cloud,978,500,110
+cloud,978,500,110,field,81,47,12
+cloud,978,500,110,trees,482,247,61
+cloud,978,500,110,water,271,121,22
+commercial_area,2294,500,110,buildings,2294,500,110
+commercial_area,2294,500,110,cars,2003,434,94
+commercial_area,2294,500,110,grass,428,96,25
+commercial_area,2294,500,110,parking lot,685,152,32
+commercial_area,2294,500,110,pavement,2288,498,109
+commercial_area,2294,500,110,road,1608,353,74
+commercial_area,2294,500,110,trees,1714,376,85
+commercial_area,2294,500,110,water,95,23,3
+dense_residential_area,2783,500,110,buildings,2783,500,110
+dense_residential_area,2783,500,110,cars,2749,495,109
+dense_residential_area,2783,500,110,dense residential area,2774,495,109
+dense_residential_area,2783,500,110,grass,2670,484,102
+dense_residential_area,2783,500,110,pavement,2782,500,110
+dense_residential_area,2783,500,110,road,2781,500,110
+dense_residential_area,2783,500,110,swimming pool,1187,213,47
+dense_residential_area,2783,500,110,trees,2665,486,104
+dense_residential_area,2783,500,110,water,1255,225,49
+desert,2538,500,110,chaparral,1963,395,94
+desert,2538,500,110,desert,2536,500,110
+desert,2538,500,110,sand,2538,500,110
+desert,2538,500,110,water,133,30,9
+eroded_farmland,2490,500,110,field,1541,300,66
+eroded_farmland,2490,500,110,gully,2412,481,106
+eroded_farmland,2490,500,110,trail,953,194,39
+eroded_farmland,2490,500,110,trees,963,196,44
+farmland,2498,500,110,buildings,96,18,5
+farmland,2498,500,110,field,2498,500,110
+farmland,2498,500,110,trail,1819,366,83
+farmland,2498,500,110,trees,2389,483,106
+forest,2501,500,110,bare soil,491,87,19
+forest,2501,500,110,buildings,172,33,8
+forest,2501,500,110,forest,2501,500,110
+forest,2501,500,110,trail,516,111,27
+forest,2501,500,110,trees,2501,500,110
+freeway,2500,500,110,bare soil,1022,210,48
+freeway,2500,500,110,buildings,331,65,13
+freeway,2500,500,110,cars,2100,427,95
+freeway,2500,500,110,field,324,50,6
+freeway,2500,500,110,forest,555,116,23
+freeway,2500,500,110,freeway,2500,500,110
+freeway,2500,500,110,grass,1293,254,47
+freeway,2500,500,110,pavement,2500,500,110
+freeway,2500,500,110,road,2500,500,110
+freeway,2500,500,110,trees,2086,412,94
+golf_course,2515,500,110,bare soil,2441,488,107
+golf_course,2515,500,110,buildings,802,156,35
+golf_course,2515,500,110,golf course,2515,500,110
+golf_course,2515,500,110,grass,2515,500,110
+golf_course,2515,500,110,pavement,456,88,15
+golf_course,2515,500,110,road,456,88,15
+golf_course,2515,500,110,swimming pool,55,11,3
+golf_course,2515,500,110,trail,2146,416,88
+golf_course,2515,500,110,trees,2515,500,110
+golf_course,2515,500,110,water,1160,229,51
+ground_track_field,2497,500,110,bare soil,1726,353,76
+ground_track_field,2497,500,110,basketball court,831,166,39
+ground_track_field,2497,500,110,buildings,2359,473,101
+ground_track_field,2497,500,110,football field,858,164,42
+ground_track_field,2497,500,110,grass,2096,424,95
+ground_track_field,2497,500,110,pavement,2497,500,110
+ground_track_field,2497,500,110,road,2318,464,103
+ground_track_field,2497,500,110,swimming pool,15,5,1
+ground_track_field,2497,500,110,track,2490,499,110
+ground_track_field,2497,500,110,trees,2446,490,106
+ground_track_field,2497,500,110,water,84,16,6
+harbor_port,2499,500,110,bare soil,1299,258,57
+harbor_port,2499,500,110,buildings,1900,379,84
+harbor_port,2499,500,110,cars,1318,271,61
+harbor_port,2499,500,110,dock,2486,498,109
+harbor_port,2499,500,110,grass,1830,366,80
+harbor_port,2499,500,110,habor,2486,498,109
+harbor_port,2499,500,110,parking lot,636,131,31
+harbor_port,2499,500,110,pavement,2484,497,108
+harbor_port,2499,500,110,road,2407,481,105
+harbor_port,2499,500,110,ships,2404,477,107
+harbor_port,2499,500,110,swimming pool,123,31,7
+harbor_port,2499,500,110,water,2499,500,110
+industrial_area,2110,500,110,bare soil,730,169,45
+industrial_area,2110,500,110,buildings,2107,499,110
+industrial_area,2110,500,110,cars,1253,306,63
+industrial_area,2110,500,110,factory,1978,475,104
+industrial_area,2110,500,110,grass,1146,266,59
+industrial_area,2110,500,110,pavement,2110,500,110
+industrial_area,2110,500,110,trees,1452,321,68
+intersection,2496,500,110,bare soil,989,216,54
+intersection,2496,500,110,buildings,2050,403,95
+intersection,2496,500,110,cars,2488,499,110
+intersection,2496,500,110,crosswalk,2359,471,104
+intersection,2496,500,110,factory,232,41,9
+intersection,2496,500,110,grass,2387,473,104
+intersection,2496,500,110,intersection,2495,500,110
+intersection,2496,500,110,pavement,2496,500,110
+intersection,2496,500,110,road,2496,500,110
+intersection,2496,500,110,trees,2390,472,104
+island,2496,500,110,bare soil,543,101,15
+island,2496,500,110,grass,2319,468,105
+island,2496,500,110,island,2491,500,110
+island,2496,500,110,sea,2479,497,108
+island,2496,500,110,ships,648,125,31
+island,2496,500,110,trees,2050,424,96
+island,2496,500,110,water,2485,498,108
+lake,2495,500,110,bare soil,1993,389,79
+lake,2495,500,110,field,245,49,9
+lake,2495,500,110,grass,1554,305,73
+lake,2495,500,110,lake,2494,500,110
+lake,2495,500,110,mountain,416,88,19
+lake,2495,500,110,sand,32,2,0
+lake,2495,500,110,trees,337,73,21
+lake,2495,500,110,water,2495,500,110
+lake,2495,500,110,wetland,803,168,39
+meadow,2501,500,110,bare soil,959,196,42
+meadow,2501,500,110,buildings,1259,244,55
+meadow,2501,500,110,cars,339,67,11
+meadow,2501,500,110,grass,2501,500,110
+meadow,2501,500,110,pavement,766,140,26
+meadow,2501,500,110,road,532,104,19
+meadow,2501,500,110,swimming pool,34,6,1
+meadow,2501,500,110,trail,855,165,33
+meadow,2501,500,110,trees,1975,389,89
+meadow,2501,500,110,water,149,32,4
+mobile_home_park,2500,500,110,bare soil,1321,254,50
+mobile_home_park,2500,500,110,buildings,2499,500,110
+mobile_home_park,2500,500,110,cars,2488,498,109
+mobile_home_park,2500,500,110,mobile home,2499,500,110
+mobile_home_park,2500,500,110,pavement,2479,495,108
+mobile_home_park,2500,500,110,swimming pool,70,14,2
+mobile_home_park,2500,500,110,trees,2486,499,110
+mobile_home_park,2500,500,110,water,149,24,7
+mountain,2468,500,110,grass,2153,446,100
+mountain,2468,500,110,mountain,2465,500,110
+mountain,2468,500,110,snow,985,197,43
+mountain,2468,500,110,trees,2250,463,104
+overpass,2478,500,110,bare soil,1588,322,71
+overpass,2478,500,110,buildings,1820,365,77
+overpass,2478,500,110,cars,2181,445,101
+overpass,2478,500,110,factory,450,96,20
+overpass,2478,500,110,field,545,106,21
+overpass,2478,500,110,grass,1467,303,70
+overpass,2478,500,110,overpass,2478,500,110
+overpass,2478,500,110,parking lot,493,94,23
+overpass,2478,500,110,pavement,2478,500,110
+overpass,2478,500,110,road,2478,500,110
+overpass,2478,500,110,trees,1952,404,86
+park,1682,500,110,bare soil,664,203,41
+park,1682,500,110,buildings,1590,474,105
+park,1682,500,110,cars,911,271,60
+park,1682,500,110,grass,959,287,63
+park,1682,500,110,park,1682,500,110
+park,1682,500,110,pavement,986,313,69
+park,1682,500,110,road,811,254,56
+park,1682,500,110,swimming pool,116,26,7
+park,1682,500,110,track,57,11,3
+park,1682,500,110,trail,1562,462,101
+park,1682,500,110,trees,1627,482,107
+park,1682,500,110,water,1131,326,80
+parking_lot,2422,500,110,bare soil,1228,234,51
+parking_lot,2422,500,110,buildings,1203,234,53
+parking_lot,2422,500,110,cars,2422,500,110
+parking_lot,2422,500,110,grass,1524,305,64
+parking_lot,2422,500,110,parking lot,2412,498,110
+parking_lot,2422,500,110,pavement,2349,486,107
+parking_lot,2422,500,110,road,1010,209,51
+parking_lot,2422,500,110,trees,2070,422,93
+parkway,2521,500,110,bare soil,762,143,27
+parkway,2521,500,110,buildings,1899,377,77
+parkway,2521,500,110,cars,2085,412,86
+parkway,2521,500,110,parkway,2521,500,110
+parkway,2521,500,110,pavement,2420,477,102
+parkway,2521,500,110,road,1858,373,72
+parkway,2521,500,110,trees,2519,499,110
+railway,2500,500,110,bare soil,864,160,42
+railway,2500,500,110,buildings,1177,242,56
+railway,2500,500,110,cars,863,191,48
+railway,2500,500,110,field,453,81,23
+railway,2500,500,110,grass,1002,214,45
+railway,2500,500,110,pavement,1497,317,75
+railway,2500,500,110,railway,2495,500,110
+railway,2500,500,110,road,746,162,46
+railway,2500,500,110,trees,1436,295,63
+railway,2500,500,110,water,100,16,3
+railway_station,2187,500,110,bare soil,1008,226,49
+railway_station,2187,500,110,buildings,2187,500,110
+railway_station,2187,500,110,cars,750,173,45
+railway_station,2187,500,110,grass,379,82,20
+railway_station,2187,500,110,parking lot,567,132,33
+railway_station,2187,500,110,pavement,2187,500,110
+railway_station,2187,500,110,railway,1904,418,91
+railway_station,2187,500,110,railway station,2187,500,110
+railway_station,2187,500,110,road,343,87,23
+railway_station,2187,500,110,trees,1535,334,74
+river,2499,500,110,bare soil,2318,467,103
+river,2499,500,110,bridge,272,59,17
+river,2499,500,110,buildings,1138,228,55
+river,2499,500,110,field,2499,500,110
+river,2499,500,110,grass,2362,471,108
+river,2499,500,110,river,2492,499,110
+river,2499,500,110,sand,2499,500,110
+river,2499,500,110,trees,2498,500,110
+river,2499,500,110,water,2493,499,110
+roundabout,2018,500,110,bare soil,333,93,24
+roundabout,2018,500,110,buildings,1656,407,91
+roundabout,2018,500,110,cars,1480,361,78
+roundabout,2018,500,110,crosswalk,311,78,19
+roundabout,2018,500,110,grass,1080,260,57
+roundabout,2018,500,110,overpass,151,39,14
+roundabout,2018,500,110,pavement,2018,500,110
+roundabout,2018,500,110,road,2018,500,110
+roundabout,2018,500,110,roundabout,2017,500,110
+roundabout,2018,500,110,trees,1283,313,64
+shipping_yard,2500,500,110,cars,271,56,15
+shipping_yard,2500,500,110,containers,2500,500,110
+shipping_yard,2500,500,110,pavement,2498,500,110
+shipping_yard,2500,500,110,road,153,28,5
+shipping_yard,2500,500,110,trees,54,12,2
+shipping_yard,2500,500,110,water,17,3,1
+snowberg,2517,500,110,grass,246,46,11
+snowberg,2517,500,110,mountain,2517,500,110
+snowberg,2517,500,110,snow,2517,500,110
+snowberg,2517,500,110,snowberg,2517,500,110
+snowberg,2517,500,110,trees,9,0,0
+snowberg,2517,500,110,water,972,203,32
+sparse_residential_area,1785,500,110,bare soil,372,83,17
+sparse_residential_area,1785,500,110,buildings,1785,500,110
+sparse_residential_area,1785,500,110,chaparral,1020,287,66
+sparse_residential_area,1785,500,110,field,147,41,6
+sparse_residential_area,1785,500,110,grass,685,199,38
+sparse_residential_area,1785,500,110,pavement,1293,367,84
+sparse_residential_area,1785,500,110,road,1143,325,78
+sparse_residential_area,1785,500,110,sand,1017,286,66
+sparse_residential_area,1785,500,110,sparse residential area,1785,500,110
+sparse_residential_area,1785,500,110,swimming pool,859,260,58
+sparse_residential_area,1785,500,110,trees,1715,487,106
+sparse_residential_area,1785,500,110,water,872,264,59
+stadium,2462,500,110,bare soil,1606,332,76
+stadium,2462,500,110,buildings,2461,500,110
+stadium,2462,500,110,cars,2309,474,104
+stadium,2462,500,110,football field,197,40,7
+stadium,2462,500,110,grass,2187,462,103
+stadium,2462,500,110,parking lot,1046,221,55
+stadium,2462,500,110,pavement,2460,500,110
+stadium,2462,500,110,road,1916,391,88
+stadium,2462,500,110,stadium,2462,500,110
+stadium,2462,500,110,swimming pool,152,37,11
+stadium,2462,500,110,track,1143,245,46
+stadium,2462,500,110,trees,2377,490,109
+stadium,2462,500,110,water,385,83,21
+storage_tank,2500,500,110,bare soil,1538,298,65
+storage_tank,2500,500,110,buildings,2500,500,110
+storage_tank,2500,500,110,cars,1000,190,40
+storage_tank,2500,500,110,grass,1451,278,65
+storage_tank,2500,500,110,pavement,2491,500,110
+storage_tank,2500,500,110,road,2130,427,96
+storage_tank,2500,500,110,ships,83,13,1
+storage_tank,2500,500,110,tanks,2500,500,110
+storage_tank,2500,500,110,trees,2350,467,103
+storage_tank,2500,500,110,water,440,93,17
+swimmimg_pool,2005,500,110,bare soil,187,49,15
+swimmimg_pool,2005,500,110,buildings,1742,429,96
+swimmimg_pool,2005,500,110,grass,1438,360,76
+swimmimg_pool,2005,500,110,pavement,1376,331,73
+swimmimg_pool,2005,500,110,swimming pool,2005,500,110
+swimmimg_pool,2005,500,110,trees,1822,458,103
+swimmimg_pool,2005,500,110,water,2005,500,110
+tennis_court,1798,500,110,bare soil,462,134,31
+tennis_court,1798,500,110,buildings,1282,365,86
+tennis_court,1798,500,110,cars,786,221,42
+tennis_court,1798,500,110,grass,1151,317,71
+tennis_court,1798,500,110,parking lot,353,107,19
+tennis_court,1798,500,110,pavement,1798,500,110
+tennis_court,1798,500,110,road,551,150,33
+tennis_court,1798,500,110,swimming pool,332,100,21
+tennis_court,1798,500,110,tennis court,1797,499,110
+tennis_court,1798,500,110,trees,1610,443,99
+tennis_court,1798,500,110,water,380,117,26
+terrace,2273,500,110,buildings,322,74,23
+terrace,2273,500,110,field,2232,489,109
+terrace,2273,500,110,pavement,58,15,6
+terrace,2273,500,110,road,48,13,4
+terrace,2273,500,110,terrace,2134,467,105
+terrace,2273,500,110,trail,567,129,34
+terrace,2273,500,110,trees,2112,472,104
+terrace,2273,500,110,water,190,48,16
+transmission_tower,2500,500,110,bare soil,929,189,44
+transmission_tower,2500,500,110,buildings,122,19,3
+transmission_tower,2500,500,110,cars,82,12,2
+transmission_tower,2500,500,110,field,444,84,27
+transmission_tower,2500,500,110,forest,506,96,18
+transmission_tower,2500,500,110,grass,1616,337,70
+transmission_tower,2500,500,110,pavement,276,50,12
+transmission_tower,2500,500,110,road,221,42,8
+transmission_tower,2500,500,110,trail,485,100,20
+transmission_tower,2500,500,110,transmission tower,2500,500,110
+transmission_tower,2500,500,110,trees,1761,357,78
+vegetable_greenhouse,2522,500,110,bare soil,1451,290,61
+vegetable_greenhouse,2522,500,110,buildings,553,108,19
+vegetable_greenhouse,2522,500,110,field,2522,500,110
+vegetable_greenhouse,2522,500,110,greenhouse,2522,500,110
+vegetable_greenhouse,2522,500,110,pavement,641,134,26
+vegetable_greenhouse,2522,500,110,road,640,132,25
+vegetable_greenhouse,2522,500,110,trail,1804,356,78
+vegetable_greenhouse,2522,500,110,trees,510,95,21
+vegetable_greenhouse,2522,500,110,water,294,56,10
+wetland,2612,500,110,bare soil,390,73,12
+wetland,2612,500,110,grass,712,131,30
+wetland,2612,500,110,trail,215,38,10
+wetland,2612,500,110,trees,200,38,10
+wetland,2612,500,110,water,1883,355,72
+wetland,2612,500,110,wetland,2612,500,110
+wind_turbine,2043,500,110,bare soil,1717,424,89
+wind_turbine,2043,500,110,buildings,1123,278,56
+wind_turbine,2043,500,110,chaparral,375,93,17
+wind_turbine,2043,500,110,field,547,124,18
+wind_turbine,2043,500,110,grass,610,133,24
+wind_turbine,2043,500,110,road,580,159,34
+wind_turbine,2043,500,110,trail,1264,294,58
+wind_turbine,2043,500,110,trees,291,68,16
+wind_turbine,2043,500,110,water,40,13,3
+wind_turbine,2043,500,110,wind turbine,2042,500,110

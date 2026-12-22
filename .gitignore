@@ -1,0 +1,51 @@
+# Dados, grafos gerados e saídas de execução
+data/raw/
+data/processed/
+data/inspecao/
+data/validacao/
+data/clip_tables/
+data/cache/
+data/clip_referencia/
+runs/
+runs_gcn/
+resultados/
+falhas.txt
+
+# BRMv2 (código de terceiros, de João Pedro Batisteli): usado localmente, fora do repositório público
+models/brm.py
+models/gatedgcn.py
+
+# Pesos de modelos (o código em models/ é versionado; os pesos não)
+saved_models/
+models/clip_encoder/
+models/clip_specialized/
+models/clip_finetuned_*/
+*.pth
+*.pt
+*.safetensors
+
+# Python e editor
+__pycache__/
+*.pyc
+.env
+.venv/
+.vscode/
+.ipynb_checkpoints/
+
+# DISF compilado
+DISF/build/
+DISF/dist/
+DISF/obj/
+DISF/*.egg-info/
+*.so
+*.o
+
+# Logs de execução (geracao.log, treino.log...)
+*.log
+logs/
+
+# Arquivos locais fora do código (slides, PDFs e pacotes)
+apresentacao/
+/*.pdf
+/*.zip
+*:Zone.Identifier

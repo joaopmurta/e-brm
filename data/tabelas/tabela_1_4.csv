@@ -1,0 +1,47 @@
+Scene Class,Our Category,Fraction,# Images,# Total Images,Object scale,Top discrete tags
+airplane,objeto-central,1.0,1757,1757,medio,"airplane (1.00), airport (0.41), cars (0.15)"
+airport,objeto-central,1.0,2185,2185,grande,"runway (1.00), airport (0.80), airplane (0.25)"
+basketball_court,objeto-central,1.0,2885,2885,medio,"basketball court (1.00), cars (0.22)"
+bridge,objeto-central,1.0,2499,2499,medio,"bridge (1.00), cars (0.79), ships (0.23)"
+overpass,objeto-central,1.0,2478,2478,grande,"overpass (1.00), cars (0.88), parking lot (0.20)"
+parking_lot,objeto-central,1.0,2422,2422,grande,"cars (1.00), parking lot (1.00)"
+railway_station,objeto-central,1.0,2187,2187,grande,"railway station (1.00), cars (0.34), parking lot (0.26)"
+roundabout,objeto-central,1.0,2018,2018,grande,"roundabout (1.00), cars (0.73), crosswalk (0.15)"
+shipping_yard,objeto-central,1.0,2500,2500,pequeno,"containers (1.00), cars (0.11)"
+stadium,objeto-central,1.0,2462,2462,grande,"stadium (1.00), cars (0.94), track (0.46)"
+storage_tank,objeto-central,1.0,2500,2500,medio,"tanks (1.00), cars (0.40), ships (0.03)"
+swimmimg_pool,objeto-central,1.0,2005,2005,pequeno,swimming pool (1.00)
+transmission_tower,objeto-central,1.0,2500,2500,pequeno,"transmission tower (1.00), cars (0.03)"
+vegetable_greenhouse,objeto-central,1.0,2522,2522,medio,greenhouse (1.00)
+mobile_home_park,objeto-central,0.9996,2499,2500,medio,"mobile home (1.00), cars (1.00), swimming pool (0.03)"
+wind_turbine,objeto-central,0.9995,2042,2043,pequeno,wind turbine (1.00)
+tennis_court,objeto-central,0.9994,1797,1798,medio,"tennis court (1.00), cars (0.44), parking lot (0.20)"
+intersection,objeto-central,0.9992,2494,2496,medio,"cars (1.00), crosswalk (0.95), factory (0.09)"
+ground_track_field,objeto-central,0.9976,2491,2497,grande,"track (1.00), football field (0.34), basketball court (0.33)"
+harbor_port,objeto-central,0.9976,2493,2499,grande,"dock (0.99), habor (0.99), ships (0.96)"
+baseball_diamond,objeto-central,0.997,1996,2002,grande,"baseball diamond (1.00), parking lot (0.20), cars (0.19)"
+dense_residential_area,objeto-central,0.9914,2759,2783,pequeno,"cars (0.99), swimming pool (0.43)"
+industrial_area,objeto-central,0.9891,2087,2110,medio,"factory (0.94), cars (0.59)"
+commercial_area,objeto-central,0.8745,2006,2294,pequeno,"cars (0.87), parking lot (0.30)"
+freeway,objeto-central,0.84,2100,2500,pequeno,cars (0.84)
+parkway,objeto-central,0.8271,2085,2521,pequeno,cars (0.83)
+park,objeto-central,0.5916,995,1682,pequeno,"cars (0.54), swimming pool (0.07), track (0.03)"
+sparse_residential_area,mista,0.4812,859,1785,,swimming pool (0.48)
+railway,mista,0.3452,863,2500,,cars (0.35)
+island,mista,0.2596,648,2496,,ships (0.26)
+beach,sem-objeto,0.1547,352,2276,,ships (0.15)
+meadow,sem-objeto,0.1439,360,2501,,"cars (0.14), swimming pool (0.01)"
+river,sem-objeto,0.1088,272,2499,,bridge (0.11)
+bareland,sem-objeto,0.028,42,1500,,cars (0.03)
+golf_course,sem-objeto,0.0219,55,2515,,swimming pool (0.02)
+chaparral,sem-objeto,0.0,0,2499,,
+cloud,sem-objeto,0.0,0,978,,
+desert,sem-objeto,0.0,0,2538,,
+eroded_farmland,sem-objeto,0.0,0,2490,,
+farmland,sem-objeto,0.0,0,2498,,
+forest,sem-objeto,0.0,0,2501,,
+lake,sem-objeto,0.0,0,2495,,
+mountain,sem-objeto,0.0,0,2468,,
+snowberg,sem-objeto,0.0,0,2517,,
+terrace,sem-objeto,0.0,0,2273,,
+wetland,sem-objeto,0.0,0,2612,,

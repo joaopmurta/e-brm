@@ -1,0 +1,14 @@
+metrica,images,splits/train,splits/validation,splits/test
+Total de imagens,109161,65489,21830,21842
+256x256,108937,65348,21782,21807
+Outra dimensão,224,141,48,35
+Corrompidas,0,0,0,0
+Nomes duplicados,0,0,0,0
+Modo diferente de RGB,0,0,0,0
+Extensão diverge do formato real,0,0,0,0
+Imagens constantes (todos os pixels iguais),0,0,0,0
+Grupos de conteúdo duplicado,1726,745,101,92
+Cópias excedentes,2202,854,104,95
+Imagens sem rótulo,0,0,0,0
+Rótulos sem imagem,0,0,0,0
+Rótulos vazios,10,6,1,3

@@ -1,0 +1,103 @@
+# Matriz de ablação (doc/Data_Pipeline_Validation.md, seção "Matriz de ablação").
+#
+# A GERAÇÃO lê: grafo, detector, u2net e no_objeto.
+# O TREINO lê:  graphs_from e clip (o vetor do CLIP é montado no Dataset, não no grafo).
+#
+# Campos:
+#   grafo:       rag | erag
+#   detector:    coco | dior
+#   u2net:       cru | finetunado | nenhum
+#   no_objeto:   mascara | caixa
+#   clip:        cru | finetunado | nenhum | zeros | aleatorio | embaralhado
+#   graphs_from: ID da configuração cujos grafos são reaproveitados (esta não gera nada)
+#   conf:        limiar do detector (opcional; sem ele, o padrão do detector em CONF_DO_DETECTOR: DIOR 0,6, COCO 0,15)
+#   classes_de:  ID de um E-RAG: as classes dos nós-objeto dele viram um vetor da imagem (0/1 por classe do detector),
+#                somado à representação da imagem no modelo (só com os grafos do RAG; configuração c)
+#
+# Pastas (data/processed/):
+#   RAG/N_{target_nodes}/          RAG base, gerado uma única vez e usado por TODAS as configurações
+#   {config_id}/N_{target_nodes}/  E-RAG da configuração
+
+a:
+  descricao: RAG (baseline topológico)
+  grafo: rag
+
+b:
+  descricao: COCO cru, U2-Net cru, CLIP cru
+  grafo: erag
+  detector: coco
+  u2net: cru
+  no_objeto: mascara
+  clip: cru
+
+c:
+  # Teste do classificador (exploratório, decidido pelo usuário em 15/11/2026, depois dos finais de a, i e g; só no
+  # piloto): o RAG puro, sem nó-objeto, mais um vetor com as classes que o detector achou na imagem (as dos nós-objeto
+  # da i), somado à representação da imagem inteira antes das cabeças. O modelo sabe O QUE a i sabe, mas não ONDE nem o
+  # formato. c ≈ i: bastaria um classificador; c perto de a: o nó-objeto é o que conta.
+  descricao: RAG + classes detectadas na imagem (sem nó-objeto), como um classificador
+  graphs_from: a
+  clip: nenhum
+  classes_de: i
+
+e:
+  descricao: DIOR finetunado, U2-Net cru, CLIP cru
+  grafo: erag
+  detector: dior
+  u2net: cru
+  no_objeto: mascara
+  clip: cru
+
+g:
+  # Grafos da melhor entre e e i pela acurácia de validação média do piloto (regra de 8/11/2026,
+  # Proximos_passos.md passo 9, item 1): i, 86,54% contra 86,43% da e (piloto de 10/11/2026).
+  descricao: grafos de i (DIOR finetunado, caixa retangular), com CLIP finetunado
+  graphs_from: i
+  clip: finetunado
+
+h:
+  descricao: como e, sem CLIP
+  graphs_from: e
+  clip: nenhum
+
+i:
+  descricao: DIOR finetunado, caixa retangular como nó (sem U2-Net), CLIP cru
+  grafo: erag
+  detector: dior
+  u2net: nenhum
+  no_objeto: caixa
+  clip: cru
+
+i3:
+  # Teste da certeza das caixas (Proximos_passos.md passo 9, 10/11/2026): a i com conf 0,3, para saber se
+  # caixas a mais e menos certas acrescentam algo. Não entra nos testes finais.
+  descricao: como i, com conf 0,3 (mais caixas, menos certas)
+  grafo: erag
+  detector: dior
+  u2net: nenhum
+  no_objeto: caixa
+  conf: 0.3
+  clip: cru
+
+j:
+  descricao: RAG com 512 zeros (controle de dimensionalidade)
+  graphs_from: a
+  clip: zeros
+
+k:
+  descricao: como e, vetor aleatório fixo por classe do detector
+  graphs_from: e
+  clip: aleatorio
+
+l:
+  descricao: como e, rótulos embaralhados
+  graphs_from: e
+  clip: embaralhado
+
+n:
+  descricao: DIOR finetunado, U2-Net finetunado, CLIP cru
+  grafo: erag
+  detector: dior
+  u2net: finetunado
+  no_objeto: mascara
+  clip: cru

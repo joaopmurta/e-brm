@@ -1,0 +1,11 @@
+imagem,classe,split_original,arquivo_no_split,problema
+eroded_farmland_1037,eroded_farmland,validation,validation_7424,Empty Labels
+eroded_farmland_1038,eroded_farmland,train,train_26589,Empty Labels
+eroded_farmland_1041,eroded_farmland,train,train_9532,Empty Labels
+eroded_farmland_1042,eroded_farmland,train,train_40576,Empty Labels
+eroded_farmland_1045,eroded_farmland,train,train_56135,Empty Labels
+eroded_farmland_1076,eroded_farmland,train,train_9570,Empty Labels
+eroded_farmland_1092,eroded_farmland,test,test_703,Empty Labels
+eroded_farmland_1166,eroded_farmland,train,train_36027,Empty Labels
+eroded_farmland_1195,eroded_farmland,test,test_5265,Empty Labels
+island_1695,island,test,test_163,Empty Labels

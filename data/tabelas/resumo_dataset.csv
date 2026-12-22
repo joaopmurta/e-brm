@@ -1,0 +1,15 @@
+item,quantidade
+imagens no dataset original,109161
+excluídas: cena_ambigua,6
+excluídas: copia_exata,2198
+excluídas: dimensao_diferente,224
+excluídas: quase_duplicata,135
+excluídas: quase_duplicata_cena_ambigua,2
+excluídas: rotulo_vazio,10
+excluídas (total),2575
+imagens no dataset filtrado,106586
+dataset filtrado: train,63952
+dataset filtrado: validation,21317
+dataset filtrado: test,21317
+subset 500: total (train / validation / test),23000 (13800 / 4600 / 4600)
+subset 110: total (train / validation / test),5060 (3036 / 1012 / 1012)

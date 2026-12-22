@@ -1,0 +1,4 @@
+[submodule "DISF"]
+	path = DISF
+	url = https://github.com/LIDS-UNICAMP/DISF.git
+	ignore = dirty

@@ -1,0 +1,9 @@
+grupo,largura,altura,quantidade
+images,256,256,108937
+images,600,600,224
+splits/test,256,256,21807
+splits/test,600,600,35
+splits/train,256,256,65348
+splits/train,600,600,141
+splits/validation,256,256,21782
+splits/validation,600,600,48
