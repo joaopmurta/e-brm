@@ -23,7 +23,7 @@ import traceback # <-- Adicionado para revelar erros ocultos
 import sys
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 from src.utils.graph_utils import (build_base_rag, build_enhanced_base_graph_from_rag, ErroEtapa, etapa,
-                                   COCO_CLASSES, AERIAL_CLASSES, PARAMS_ERAG)
+                                   COCO_CLASSES, AERIAL_CLASSES, PARAMS_ERAG, SegmentadorSAM)
 from src.utils.manifest import preparar_pasta, sha256_arquivo
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "models", "u2net")))
 # [2.2] O import do U2-Net não é mais engolido em silêncio. O erro fica guardado e é
@@ -54,9 +54,15 @@ PASTA_RAG = "RAG"
 # de caixas certas: 154/171 = 90,1%), para não incluir caixas falsas; também o maior F1 e a maior precisão no
 # MLRSNet entre 0,5 e 0,8. Proximos_passos.md, passo 3; Registro_de_decisoes.md.
 CONF_DO_DETECTOR = {"coco": 0.15, "dior": 0.6}
+# SAM no lugar do U2-Net (configuração s, exploratória, 23/12/2026). O modelo é o ViT-H, o maior dos três; EBRM_SAM_TIPO=vit_b
+# troca pelo menor, só para testar o código na CPU (o sha256 dos pesos vai para o manifesto, então um teste não se confunde
+# com a geração de verdade).
+SAM_TIPO = os.environ.get("EBRM_SAM_TIPO", "vit_h")
+SAM_ARQUIVOS = {"vit_h": "sam_vit_h_4b8939.pth", "vit_l": "sam_vit_l_0b3195.pth", "vit_b": "sam_vit_b_01ec64.pth"}
 U2NET_PESOS = {
     "cru": os.path.join(PROJECT_ROOT, 'saved_models', 'u2net', 'u2net.pth'),
     "finetunado": os.path.join(PROJECT_ROOT, 'saved_models', 'u2net_finetuned', 'u2net.pth'),
+    "sam": os.path.join(PROJECT_ROOT, 'saved_models', 'sam', SAM_ARQUIVOS[SAM_TIPO]),
 }
 # `pesos: None` = pesos do COCO baixados pelo torchvision.
 DETECTORES = {
@@ -70,7 +76,9 @@ DETECTORES = {
 NUM_INIT_SEEDS = 2000
 # Workers da Fase 2. Cada um carrega o detector e o U2-Net inteiros, então o número é fixo
 # e pequeno, com ou sem GPU (antes, sem GPU, eram n_cpus - 2 e a memória estourava).
-WORKERS_FASE2 = 2
+# EBRM_WORKERS_FASE2 troca o número (não muda os grafos): o notebook 05 usa 1, porque dois SAM ViT-H na mesma GPU
+# arriscam faltar memória.
+WORKERS_FASE2 = int(os.environ.get("EBRM_WORKERS_FASE2", "2"))
 TAREFAS_POR_WORKER = 500  # imagens antes de trocar o processo (ver executar_fase)
 
 worker_detector = None
@@ -108,7 +116,13 @@ def checar_prerequisitos(cfg):
     aparecia dentro dos workers: o U2-Net seguia com pesos aleatórios, e um import
     quebrado fazia o Pool reiniciar workers em loop (parecia travamento).
     """
-    if cfg["u2net"] != "nenhum":
+    if cfg["u2net"] == "sam":
+        try:
+            import segment_anything  # noqa: F401
+        except ImportError as e:
+            raise SystemExit(f"\n[ERRO] A configuração '{cfg['config_id']}' usa o SAM, e o pacote segment-anything não abre ({e}).")
+        carregar_pesos(U2NET_PESOS["sam"], f"Pesos do SAM ({SAM_TIPO})", "cpu")
+    elif cfg["u2net"] != "nenhum":
         if U2NET is None:
             raise SystemExit(
                 f"\n[ERRO] Não foi possível importar o U2-Net ({ERRO_IMPORT_U2NET}).\n"
@@ -326,6 +340,13 @@ def carregar_u2net(variante, device):
     # [2.8] Com `u2net: nenhum` (no_objeto: caixa), o nó-objeto é a caixa inteira.
     if variante == "nenhum":
         return None
+    if variante == "sam":
+        from segment_anything import sam_model_registry
+        modelo = sam_model_registry[SAM_TIPO](checkpoint=None)
+        modelo.load_state_dict(carregar_pesos(U2NET_PESOS["sam"], f"Pesos do SAM ({SAM_TIPO})", device))
+        modelo.to(device)
+        modelo.eval()
+        return SegmentadorSAM(modelo)
     if U2NET is None:
         raise SystemExit(
             f"\n[ERRO] Não foi possível importar o U2-Net ({ERRO_IMPORT_U2NET}).\n"

@@ -6,7 +6,7 @@
 # Campos:
 #   grafo:       rag | erag
 #   detector:    coco | dior
-#   u2net:       cru | finetunado | nenhum
+#   u2net:       cru | finetunado | sam | nenhum   (sam: o SAM guiado pela caixa no lugar do U2-Net, configuração s)
 #   no_objeto:   mascara | caixa
 #   clip:        cru | finetunado | nenhum | zeros | aleatorio | embaralhado
 #   graphs_from: ID da configuração cujos grafos são reaproveitados (esta não gera nada)
@@ -99,5 +99,17 @@ n:
   grafo: erag
   detector: dior
   u2net: finetunado
+  no_objeto: mascara
+  clip: cru
+
+s:
+  # Exploratória (decidida pelo usuário em 23/12/2026, depois dos finais e da defesa; só no piloto, com as 3 sementes):
+  # a e com o SAM (ViT-H, guiado pela caixa do detector) no lugar do U2-Net, que deu máscara adequada em só 42,9% das
+  # caixas corretas. As regras de rejeição, a margem e a política para máscara rejeitada são as mesmas da e
+  # (PARAMS_ERAG). Pergunta: um nó-objeto com o formato do objeto bem recortado acrescenta algo à i e à c?
+  descricao: DIOR finetunado, máscara do SAM guiado pela caixa, CLIP cru
+  grafo: erag
+  detector: dior
+  u2net: sam
   no_objeto: mascara
   clip: cru

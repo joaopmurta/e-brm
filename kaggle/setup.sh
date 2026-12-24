@@ -33,9 +33,12 @@ SCATTER=${SCATTER:-2.1.2+pt24cu121}
 uv pip install -q -p "$PY" "torch-scatter==$SCATTER" --find-links "$PYG_INDEX"
 # transformers: o CLIP (fine-tuning e tabelas, notebook 03 no modo clip), na versão do notebook local, que gerou as tabelas cruas.
 uv pip install -q -p "$PY" transformers==4.57.6 tokenizers==0.22.2 safetensors==0.8.0 huggingface_hub==0.36.2
+# segment-anything: o SAM da configuração s (notebook 05), na versão do notebook local.
+uv pip install -q -p "$PY" segment-anything==1.0
 
 echo "== 2/4 DISF"
-git submodule update --init --quiet
+# Com o código vindo de um .tar (notebook 05), não há .git: o DISF já vem com o código.
+[ -d .git ] && git submodule update --init --quiet
 (cd DISF && make lib > /dev/null && "$PY" python3/setup.py build_ext --inplace > /dev/null 2>&1)
 cp DISF/disf*.so "$("$PY" -c "import sysconfig; print(sysconfig.get_paths()['platlib'])")"/
 
@@ -58,7 +61,7 @@ fi
 
 echo "== 4/4 Conferência"
 "$PY" - <<'EOF'
-import subprocess, sys, torch, numpy, PIL, cv2, torch_geometric, torch_scatter, transformers, disf
+import subprocess, sys, torch, numpy, PIL, cv2, torch_geometric, torch_scatter, transformers, disf, segment_anything
 print(f"Python {sys.version.split()[0]} | torch {torch.__version__} | numpy {numpy.__version__} | Pillow {PIL.__version__} | "
       f"OpenCV {cv2.__version__} | PyG {torch_geometric.__version__} | torch_scatter {torch_scatter.__version__} | "
       f"transformers {transformers.__version__}")

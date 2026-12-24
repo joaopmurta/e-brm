@@ -4,7 +4,7 @@
 
 Situação: **vigente**, **substituída**, **pendente** (regra escrita, resultado ainda não saiu) ou **aberta** (sem regra ainda).
 
-Atualizado em 10 de novembro de 2026.
+Atualizado em 23 de dezembro de 2026.
 
 ## Dados
 
@@ -108,6 +108,7 @@ Atualizado em 10 de novembro de 2026.
 | 15/11 | **Resultado da c (piloto):** c − a = +2,12 [+1,48; +2,76]; **i − c = −0,57 [−1,11; −0,03]** (−0,43 [−1,37; +0,48] nas imagens com nó-objeto). Pela regra escrita antes, o nó-objeto não acrescenta à identidade: basta saber o que há na imagem. Finais com 5 sementes: i − a = +0,82 [+0,62; +1,03], Holm 0,0004; g − i e e − i nulos (Holm 0,73) | Regra de 15/11 (i − c dentro de ±1) | `Sintese_resultados.md` 3c e 3d | registro |
 | 15/11 | **A c também no conjunto completo** (decisão do usuário), com as 5 sementes dos finais e **fora do Holm**: `analyze.py --exploratorias c:a i:c` calcula as exploratórias depois das quatro confirmatórias, que ficam com os mesmos números e o Holm só sobre elas | A c foi decidida depois do *piloto*; somá-la ao Holm mudaria a família confirmatória fixada em 10/11 | `scripts/analyze.py`; `Sintese_resultados.md` 3e | vigente |
 | 15/11 | **Resultado da c (conjunto completo):** c 92,42 ± 0,17; c − a = +0,97 [+0,77; +1,17]; **i − c = −0,14 [−0,31; +0,02]** (−0,09 [−0,41; +0,23] nas imagens com nó-objeto). A regra se cumpre como escrita (IC no zero nas duas fatias): um classificador basta, também no completo | Regra de 15/11 (i − c dentro de ±1) | `Sintese_resultados.md` 3e | registro |
+| 23/12 | **Configuração s (exploratória, depois da defesa):** a e com o SAM ViT-H guiado pela caixa do detector no lugar do U²-Net (que deu máscara adequada em 42,9% das caixas corretas). Mesmos `PARAMS_ERAG` da e (margem, regras de rejeição, caixa inteira para stadium, caixa se score ≥ 0,8); só no *piloto*, sementes 1, 16 e 58, mesmos hiperparâmetros congelados. Pergunta do usuário: a borda imprecisa da caixa e da máscara do U²-Net pode ter impedido o nó-objeto de superar a c? Código local (não está no GitHub); no Kaggle pelo notebook `05_sam_piloto` e o dataset privado `ebrm-sam` (código `codigo_sam.tar.gz` sha256 `5b2cb899…`, detector DIOR, RAG do piloto) | Leitura escrita antes, nas imagens com nó-objeto do teste do piloto: s − i e s − c com IC acima de zero → o formato bem recortado acrescenta à identidade da classe; IC no zero → nem com a máscara do SAM o nó-objeto acrescenta (a conclusão da c se mantém); s − e mede quanto a máscara melhor muda em relação ao U²-Net. Inspeção das máscaras do SAM nas mesmas 154 caixas corretas: pendente (cobertura comparável aos 42,9%) | `configs.yaml` (s); `kaggle/05_sam_piloto.ipynb` | pendente |
 
 ## Infraestrutura
 
@@ -123,4 +124,4 @@ Atualizado em 10 de novembro de 2026.
 ## Abertas
 
 - Desempate do recorte quadrado: deixou de importar (com `conf` ≥ 0,6 a vencedora não empata).
-- Fine-tuning do U²-Net e SAM: dependem de e contra i no piloto (`Proximos_passos.md`, passo 9).
+- Fine-tuning do U²-Net: depende de e contra i no piloto (`Proximos_passos.md`, passo 9). O SAM virou a configuração s (23/12).

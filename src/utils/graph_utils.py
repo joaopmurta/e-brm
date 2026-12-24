@@ -376,11 +376,33 @@ def recorte_para_u2net(crop_img, manter_proporcao):
     quadro[0, :, y0:y0 + nova_h, x0:x0 + nova_w] = normalizar(T.ToTensor()(T.Resize((nova_h, nova_w))(crop_pil)))
     return quadro, (y0, y0 + nova_h, x0, x0 + nova_w)
 
+class SegmentadorSAM:
+    """
+    SAM (Segment Anything) guiado pela caixa do detector, no lugar do U2-Net (configuração s, exploratória,
+    23/12/2026). Recebe a imagem inteira e as caixas, e devolve uma máscara binária por caixa, nas coordenadas
+    da imagem. A máscara passa pelas MESMAS regras de rejeição do U2-Net (PARAMS_ERAG), recortada à mesma
+    região (caixa + margem): a única diferença entre s e e é o segmentador.
+    """
+    def __init__(self, modelo):
+        from segment_anything import SamPredictor
+        self.preditor = SamPredictor(modelo)
+
+    def mascaras(self, image_rgb, caixas):
+        """`caixas`: lista de (x1, y1, x2, y2) em pixels. Devolve (máscaras [B, H, W] bool, IoU previsto [B])."""
+        with torch.no_grad():
+            self.preditor.set_image(image_rgb)
+            caixas_t = torch.tensor(caixas, dtype=torch.float, device=self.preditor.device)
+            caixas_t = self.preditor.transform.apply_boxes_torch(caixas_t, image_rgb.shape[:2])
+            mascaras, iou, _ = self.preditor.predict_torch(point_coords=None, point_labels=None, boxes=caixas_t,
+                                                           multimask_output=False)
+        return mascaras[:, 0].cpu().numpy(), iou[:, 0].cpu().numpy()
+
 def detectar_objetos(image_rgb, detector, u2net, conf_threshold, device='cpu', params=PARAMS_ERAG, detalhes=None, class_names=None):
     """
     Detector + U2-Net. Devolve a lista de objetos candidatos, do maior para o menor score,
     cada um com a máscara já nas coordenadas da imagem, e as contagens do que foi rejeitado.
-    Com `u2net=None` (no_objeto: caixa), a máscara é a caixa inteira.
+    Com `u2net=None` (no_objeto: caixa), a máscara é a caixa inteira. Com um SegmentadorSAM no lugar do
+    U2-Net (configuração s), a máscara vem do SAM guiado pela caixa, e o resto é igual.
 
     `detalhes`: lista opcional que recebe um registro por caixa acima do conf, inclusive as
     rejeitadas (caixa, classe, score, motivo, saída do U2-Net). Só a inspeção visual usa.
@@ -422,6 +444,8 @@ def detectar_objetos(image_rgb, detector, u2net, conf_threshold, device='cpu', p
     # Primeira passada: filtra as caixas e prepara os recortes do U2-Net.
     candidatos = []     # (registro, geometria do recorte ou None), na ordem de score
     recortes = []       # tensores [1, 3, 320, 320] dos candidatos que passam pelo U2-Net
+    usa_sam = isinstance(u2net, SegmentadorSAM)
+    caixas_sam = []     # caixas que passam pelo SAM (configuração s), na mesma ordem dos candidatos
     for i in np.argsort(-scores, kind="stable"):
         box = boxes[i]
         x1, y1, x2, y2 = max(0, box[0]), max(0, box[1]), min(width, box[2]), min(height, box[3])
@@ -469,9 +493,15 @@ def detectar_objetos(image_rgb, detector, u2net, conf_threshold, device='cpu', p
             # U2-Net é um detector de saliência e precisa ver fundo em volta do objeto.
             cx1, cy1, cx2, cy2 = regiao_do_recorte(registro["caixa"], width, height, params["u2net_margem"],
                                                    params["u2net_recorte_quadrado"])
-            crop_tensor, quadro = recorte_para_u2net(image_rgb[cy1:cy2, cx1:cx2], params["u2net_manter_proporcao"])
-            geometria = (cx1, cy1, cx2, cy2, quadro, len(recortes))
-            recortes.append(crop_tensor)
+            if usa_sam:
+                # O SAM vê a imagem inteira e recebe a caixa; a região do recorte só delimita até onde a
+                # máscara pode ir (a mesma região da máscara do U2-Net com u2net_mascara_na_margem).
+                geometria = (cx1, cy1, cx2, cy2, None, len(caixas_sam))
+                caixas_sam.append(registro["caixa"])
+            else:
+                crop_tensor, quadro = recorte_para_u2net(image_rgb[cy1:cy2, cx1:cx2], params["u2net_manter_proporcao"])
+                geometria = (cx1, cy1, cx2, cy2, quadro, len(recortes))
+                recortes.append(crop_tensor)
         candidatos.append((registro, geometria))
 
     # [2.16, U2-Net em lote] Todos os recortes da imagem passam pelo U2-Net de uma vez (em grupos
@@ -491,6 +521,13 @@ def detectar_objetos(image_rgb, detector, u2net, conf_threshold, device='cpu', p
         stats["t_u2net"] += time.perf_counter() - t0
         saidas.append(d0[:, 0])
     saidas = torch.cat(saidas) if saidas else None
+    # Configuração s: uma chamada do SAM por imagem, com todas as caixas.
+    mascaras_sam = iou_sam = None
+    if caixas_sam:
+        t0 = time.perf_counter()
+        with etapa("sam"):
+            mascaras_sam, iou_sam = u2net.mascaras(image_rgb, caixas_sam)
+        stats["t_u2net"] += time.perf_counter() - t0
 
     # Segunda passada, na mesma ordem de score: regras de rejeição e máscara de cada caixa.
     for registro, geometria in candidatos:
@@ -499,13 +536,20 @@ def detectar_objetos(image_rgb, detector, u2net, conf_threshold, device='cpu', p
         mascara = np.zeros((height, width), dtype=bool)
         mascara[y1:y2, x1:x2] = True
         if geometria is not None:
-            cx1, cy1, cx2, cy2, (qy0, qy1, qx0, qx1), posicao = geometria
-            # [2.7] d0 já é um sigmoide em [0, 1] (ver o forward do U2NET). O min-max que
-            # havia aqui esticava QUALQUER saída até 1: mesmo em um recorte sem objeto
-            # (floresta, campo), o ponto "menos fraco" virava 1 e gerava uma máscara.
-            mask_pred = saidas[posicao:posicao + 1, qy0:qy1, qx0:qx1]      # só a parte do quadro que é o recorte
-            mask_pred = F_torch.interpolate(mask_pred.unsqueeze(0), size=(cy2-cy1, cx2-cx1), mode='bilinear', align_corners=False)
-            prob = mask_pred.squeeze(0).squeeze(0).cpu().numpy()           # o recorte inteiro, com a margem
+            cx1, cy1, cx2, cy2, quadro, posicao = geometria
+            if quadro is None:
+                # SAM: a máscara já é binária e está nas coordenadas da imagem; fica a parte do recorte, como
+                # uma "probabilidade" 0/1, e as regras abaixo valem sem mudança.
+                prob = mascaras_sam[posicao, cy1:cy2, cx1:cx2].astype(np.float32)
+                registro["iou_sam"] = float(iou_sam[posicao])
+            else:
+                qy0, qy1, qx0, qx1 = quadro
+                # [2.7] d0 já é um sigmoide em [0, 1] (ver o forward do U2NET). O min-max que
+                # havia aqui esticava QUALQUER saída até 1: mesmo em um recorte sem objeto
+                # (floresta, campo), o ponto "menos fraco" virava 1 e gerava uma máscara.
+                mask_pred = saidas[posicao:posicao + 1, qy0:qy1, qx0:qx1]      # só a parte do quadro que é o recorte
+                mask_pred = F_torch.interpolate(mask_pred.unsqueeze(0), size=(cy2-cy1, cx2-cx1), mode='bilinear', align_corners=False)
+                prob = mask_pred.squeeze(0).squeeze(0).cpu().numpy()           # o recorte inteiro, com a margem
             na_caixa = np.zeros(prob.shape, dtype=bool)
             na_caixa[y1-cy1:y2-cy1, x1-cx1:x2-cx1] = True
             # O objeto tem de aparecer DENTRO da caixa: saliência só na margem não conta.
