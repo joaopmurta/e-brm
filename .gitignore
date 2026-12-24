@@ -48,7 +48,7 @@ logs/
 
 # Arquivos locais fora do código (slides, PDFs e pacotes)
 apresentacao/
-# Artigo do IGARSS 2027: nunca entra no repositório público
+# Texto do artigo em preparação: nunca entra no repositório público
 igarss/
 artigo/
 /*.pdf

@@ -1,13 +1,13 @@
 # E-RAG: Region Adjacency Graphs Enhanced with Detected Objects for Remote Sensing Scene Classification
 
-> **PT:** Código, auditoria, variantes e todos os resultados do meu TCC em Ciência da Computação (PUC Minas, 2026), base do artigo submetido ao IGARSS 2027. O E-RAG acrescenta ao grafo de superpixels um nó, com a sua classe, para cada objeto detectado com alta confiança. No MLRSNet, superou o RAG em 0,82 ponto (IC 95% [0,62; 1,03]); os controles mostram que o ganho vem de saber corretamente quais objetos estão na imagem.
+> **PT:** Código, auditoria, variantes e todos os resultados do meu TCC em Ciência da Computação (PUC Minas, 2026), base de um artigo em preparação. O E-RAG acrescenta ao grafo de superpixels um nó, com a sua classe, para cada objeto detectado com alta confiança. No MLRSNet, superou o RAG em 0,82 ponto (IC 95% [0,62; 1,03]); os controles mostram que o ganho vem de saber corretamente quais objetos estão na imagem.
 
 Graph networks over superpixel region adjacency graphs (RAGs) classify remote sensing scenes with few parameters and no pre-training, but each node only describes what a region *looks like*. The **Enhanced RAG (E-RAG)** adds one node, labeled with its class, for each object that a detector finds with high confidence, and leaves the rest of the graph untouched. On MLRSNet (46 scenes), with an adapted BRMv2, the E-RAG improved accuracy over the RAG by **0.82 percentage points (95% CI [0.62, 1.03]) in all five seeds**, and by 2.67 points in the 29.7% of test images that received object nodes. A set of controls shows *where* the gain comes from: knowing **which** objects are present. Their position, shape and the meaning of the language embedding add no measurable gain.
 
-**Paper:** J. P. M. Murta, J. P. O. Batisteli, S. J. F. Guimarães and Z. K. G. Patrocínio Jr., "E-RAG: Semantically Enhanced Region Adjacency Graphs for Remote Sensing Classification", submitted to IGARSS 2027 (under review).
+**Paper:** J. P. M. Murta, J. P. O. Batisteli, S. J. F. Guimarães and Z. K. G. Patrocínio Jr., "E-RAG: Semantically Enhanced Region Adjacency Graphs for Remote Sensing Classification", in preparation.
 **Thesis (PT):** undergraduate thesis, PUC Minas, IMScience lab, 2026.
 
-> **Status:** the results of the exploratory SAM variant (section 10) are pending. The adapted BRMv2 code (`models/brm.py`, `models/gatedgcn.py`), by João Pedro O. Batisteli, will be added once its release is authorized; until then, it can be requested by email (see Contact).
+> **Status:** the adapted BRMv2 code (`models/brm.py`, `models/gatedgcn.py`), by João Pedro O. Batisteli, will be added once its release is authorized; until then, it can be requested by email (see Contact).
 
 ![E-RAG construction](doc/img/pipeline.png)
 
@@ -18,14 +18,13 @@ Graph networks over superpixel region adjacency graphs (RAGs) classify remote se
 [2. Main results](#2-main-results-full-dataset) ·
 [3. Variants](#3-variants) ·
 [4. Pilot results](#4-pilot-results) ·
-[5. Why the CLIP meaning cannot help](#5-why-the-meaning-of-the-clip-vector-cannot-help) ·
-[6. CLIP as a reference](#6-reference-clip-alone) ·
-[7. Data audit](#7-data-audit) ·
-[8. Pipeline details](#8-pipeline-details) ·
-[9. Visual examples](#9-visual-examples) ·
-[10. SAM masks](#10-sam-masks-exploratory) ·
-[11. How it was run](#11-how-it-was-run) ·
-[12. Repository](#12-repository)
+[5. CLIP as a reference](#5-reference-clip-alone) ·
+[6. Data audit](#6-data-audit) ·
+[7. Pipeline details](#7-pipeline-details) ·
+[8. Visual examples](#8-visual-examples) ·
+[9. SAM masks](#9-sam-masks-exploratory) ·
+[10. How it was run](#10-how-it-was-run) ·
+[11. Repository](#11-repository)
 
 ## 1. Idea
 
@@ -39,7 +38,7 @@ An image with no detection keeps its RAG unchanged, so the method does not need 
 
 ## 2. Main results (full dataset)
 
-MLRSNet after the audit (section 7): 63,952 training and 21,297 test images, 5 seeds (1, 16, 20, 58, 123), mean ± standard deviation.
+MLRSNet after the audit (section 6): 63,952 training and 21,297 test images, 5 seeds (1, 16, 20, 58, 123), mean ± standard deviation.
 
 | Variant (code) | Accuracy | Balanced acc. | Kappa | Object mAP | Parameters |
 |---|---|---|---|---|---|
@@ -87,7 +86,7 @@ The code uses one letter per variant (`configs.yaml`); the paper uses names. All
 | COCO | `b` | U²-Net mask | CLIP of COCO classes, detector with original COCO weights | generic detector | pilot |
 | Low-confidence | `i3` | box | CLIP | more, less certain boxes (conf 0.3) | pilot |
 | Zero-vector | `j` | — | 512 zeros | dimensionality control | pilot (1 seed) |
-| SAM\* | `s` | SAM mask (box prompt) | CLIP | precise shape | pilot (results pending) |
+| SAM\* | `s` | SAM mask (box prompt) | CLIP | precise shape | pilot |
 
 \* Exploratory, defined after the pilot.
 
@@ -109,7 +108,8 @@ The code uses one letter per variant (`configs.yaml`); the paper uses names. All
 | COCO (`b`) | 82.76 ± 0.07 | b − a | −2.05 [−2.74, −1.35] | −4.34 |
 | Low-confidence (`i3`) | 86.03 ± 0.55 | i3 − i | −0.31 [−0.90, +0.27] | +0.43 |
 | Zero-vector (`j`) | 85.20 (1 seed) | j − a | −0.07 [−1.00, +0.87] | — |
-| SAM (`s`) | *pending* | s − i, s − c, s − e | *pending* | *pending* |
+| SAM (`s`) | 86.46 ± 0.52 | s − i | +0.11 [−0.41, +0.63] | +0.17 [−0.58, +0.92] |
+| | | s − c | −0.47 [−1.00, +0.06] | −0.22 [−1.01, +0.60] |
 
 **Decomposition of the gain** (images with object nodes):
 
@@ -133,20 +133,7 @@ The class must be right: a wrong class (Shuffled) or a generic detector (COCO) i
 
 The gain does not depend on the architecture or on the auxiliary task, and it does not shrink with smaller superpixels.
 
-## 5. Why the meaning of the CLIP vector cannot help
-
-The E-RAG uses only CLIP's **text** encoder, and the prompt depends only on the detected class (`"A satellite image containing {class}"`). So the class vector is a **lookup table of 20 fixed vectors**, one per DIOR class; the object's pixels never pass through CLIP.
-
-The model reads that vector through a linear layer $W_c$ (512 → 64). The 20 DIOR vectors are linearly independent (rank 20, checked on the CLIP table built by `scripts/build_clip_table.py`). So for **any** set of 20 class embeddings the model might want, there is a $W_c$ that produces them. That is exactly what a learned embedding per class (a one-hot code) can do. The semantic geometry of CLIP, such as "tennis court" being close to "basketball court", can only change the starting point of training, not what the model can represent.
-
-The experiments agree:
-- A fixed random vector per class (Random-vector) is as good as CLIP.
-- A CLIP fine-tuned on MLRSNet (FT-CLIP) changes nothing, although it improves image-to-text R@5 on the validation set from 0.195 to 0.635.
-- What matters is that the code is **consistent and correct**: shuffling the classes hurts (−4.21 points in images with object nodes).
-
-For language to carry information beyond identity, CLIP would have to see the object itself, for example through the image embedding of the object crop. This is left as future work.
-
-## 6. Reference: CLIP alone
+## 5. Reference: CLIP alone
 
 CLIP (ViT-B/32, about 88 M parameters, pre-trained on 400 M image-text pairs) against the BRMv2 (0.3 M parameters, no pre-training).
 
@@ -159,7 +146,7 @@ CLIP (ViT-B/32, about 88 M parameters, pre-trained on 400 M image-text pairs) ag
 
 CLIP is an upper reference, not a direct competitor. The lightweight argument holds for the classifier, not for the pipeline, which also runs DISF and the detector. The two models err on different images: in the pilot, the E-RAG is right and the probe wrong in 214 images (the reverse in 454).
 
-## 7. Data audit
+## 6. Data audit
 
 The official MLRSNet splits leak images between training and test, so the dataset was audited and split again. Code: `scripts/etapa1/`; tables: `data/tabelas/`.
 
@@ -187,95 +174,29 @@ The official MLRSNet splits leak images between training and test, so the datase
 - The COCO classes name 3 labels (35.1%).
 - Per scene: `data/tabelas/cobertura_por_cena.csv`.
 
-## 8. Pipeline details
+## 7. Pipeline details
 
-### 8.1 Superpixels and RAG
-- DISF with 2,000 seeds and 50 superpixels, so every graph has the same size.
-- Each node has 18 attributes: mean and standard deviation of R, G, B; mean of L, a, b; mean and standard deviation of the gradient magnitude; eccentricity, solidity, extent and bounding-box aspect ratio; relative area; centroid.
-- Each edge holds the distance between centroids, normalized by the image diagonal.
+### 7.1 Visual inspection (parameter choice)
+Before any training, 94 images (in three batches, plus control images from object-free scenes) were inspected to fix the detector threshold and the U²-Net crop. The decision rules were written before counting. The boxes and masks were annotated by an AI model (Claude, Anthropic), and the first author validated it with a blind agreement test on two classes: all 20 mask judgments agreed, and the only disagreement was about two whole boxes. Full report: `doc/Inspecao_resultado.md`.
 
-### 8.2 Detector
-- **Model:** Faster R-CNN ResNet-50 FPN v2 (torchvision), initialized with COCO weights.
-- **Fine-tuning on DIOR:** 12 epochs, batch 2, SGD (lr 0.005, weight decay 10⁻⁴), mixed precision, training scale up to 1,000 px.
-- **DIOR test, mAP@0.5:** 0.696 overall; 0.244 on small, 0.563 on medium and 0.877 on large objects.
-- **Input size:** MLRSNet images stay at 256 px (`min_size` 256), which gave the best presence F1 on MLRSNet. Enlarging them to 800 px lowered it.
-- **Small boxes:** boxes under 10 px per side are dropped.
-- Details: `doc/Detector.md`.
+**Confidence threshold:** the lowest value in {0.6, 0.7, 0.8} with at least 90% correct object boxes.
 
-### 8.3 Visual inspection (parameter choice)
-- **When:** before any training. The decision rules were written before counting.
-- **Sample:** 94 images in three batches, plus control images from object-free scenes.
-- **Annotation:** the boxes and masks were annotated by an AI model (Claude, Anthropic). The first author validated it with a blind agreement test on two classes (storage tank and tennis court). All 20 mask judgments agreed; the only disagreement was about two whole boxes.
-- Full report: `doc/Inspecao_resultado.md`.
+| conf | Correct boxes | Object-centered images with a detection | Object-free images with a detection |
+|---|---|---|---|
+| 0.5 | 87.1% | 59.9% | 2.2% |
+| **0.6** | **90.1% (154/171)** | **57.0%** | 2.0% |
+| 0.7 | 92.0% | 53.3% | 1.5% |
+| 0.8 | 92.2% | 48.9% | 1.2% |
 
-**Confidence threshold:** the rule was "the lowest value in {0.6, 0.7, 0.8} with at least 90% correct object boxes".
+**U²-Net crop:** among five settings (margin 0.25 or 0.50, square or aspect-preserving), a 25% margin keeping the aspect ratio gave the most good masks, **66 of the 154 correct boxes (42.9%)**. Masks work on compact, contrasted objects (storage tanks, airplanes, baseball fields) and fail on thin or low-contrast ones (bridges, wind turbines, small ships in harbors). No false object node appeared in the 16 control images.
 
-| conf | Correct boxes (inspection) | MLRSNet: object-centered images with a detection | Object-free images with a detection | Presence F1 |
-|---|---|---|---|---|
-| 0.5 | 87.1% | 59.9% | 2.2% | 0.605 |
-| **0.6** | **90.1% (154/171)** | **57.0%** | 2.0% | **0.608** |
-| 0.7 | 92.0% | 53.3% | 1.5% | 0.585 |
-| 0.8 | 92.2% | 48.9% | 1.2% | 0.567 |
+### 7.2 Object nodes
+- Objects enter in decreasing order of confidence; a box more than 80% inside another box of the same class is dropped.
+- The object's pixels leave the superpixels and form a new node with the same 18 attributes; background fragments under 30 px are merged into the most similar neighbor.
+- **Mask variant:** each box is cropped with a 25% margin and segmented by U²-Net. A mask is rejected if it is empty, covers under 5% of the box or over 95% of the crop, or if its bounding box has IoU < 0.5 with the detected box. A rejected object becomes the whole box if its confidence is ≥ 0.8, and is dropped otherwise. Stadiums always use the box.
+- **Coverage** (pilot, E-RAG): 29.8% of the images have at least one object node (48.6% of object-centered, 2.0% of object-free); the median is 1 per image and the maximum 49.
 
-**U²-Net crop:** good masks / correct boxes. The winner was a 25% margin keeping the aspect ratio.
-
-| Crop | Good masks |
-|---|---|
-| margin 0.25 | 59/154 (38.3%) |
-| margin 0.25, square crop | 63/154 (40.9%) |
-| **margin 0.25, keep aspect ratio** | **66/154 (42.9%)** |
-| margin 0.50 | 61/154 (39.6%) |
-| margin 0.50, keep aspect ratio | 56/154 (36.4%) |
-
-**What the inspection found:**
-- **Masks work** on compact, contrasted objects: storage tanks, airplanes, baseball fields.
-- **Masks fail** on thin or low-contrast objects (bridges, wind turbines) and on small ships in harbors.
-- **Detector errors:** it often calls a car a "ship" in parking lots.
-- **Containment:** when a box lies inside another box of the same class, the contained one is dropped. This sometimes keeps the smaller of two boxes (for example, a third of a bridge).
-- **Controls:** no false object node in the 16 control images.
-
-### 8.4 Object nodes
-- Objects are inserted in decreasing order of confidence. A box more than 80% inside another box of the same class is dropped.
-- The object's pixels leave the superpixels and form a new node, described by the same 18 attributes.
-- Background fragments under 30 px are merged into the most similar neighbor.
-- **Mask variant:**
-  - Each box is cropped with a 25% margin, keeping the aspect ratio, and segmented by U²-Net (threshold 0.5).
-  - A mask is rejected if no salient object is found, if it covers under 5% of the box or over 95% of the crop, or if its bounding box has IoU < 0.5 with the detected box.
-  - A rejected object becomes the whole box if its confidence is ≥ 0.8, and is dropped otherwise.
-  - Stadiums always use the box.
-- **Graph statistics** (pilot, E-RAG): 29.8% of the images have at least one object node; the median is 1 per image and the maximum 49. Coverage reaches 48.6% of object-centered images and 2.0% of object-free ones.
-
-### 8.5 Model
-The BRMv2 (Batisteli et al., 2025) adapted in three points.
-
-**Edges:** the edge distances are projected once, $w_{ij} = W_e d_{ij}$, and shared by three graph processing (GP) modules.
-
-**GP module.** For $\ell = 0, 1, 2$:
-
-$$u_i = h_i^{\ell} + \mathrm{BN}\big(W_2\,\mathrm{BN}(\mathrm{GatedGCN}(\mathrm{BN}(W_1 h^{\ell}), w)_i)\big), \qquad h_i^{\ell+1} = \mathrm{MLP}(u_i)$$
-
-The MLP has two linear layers, each followed by ReLU and BN.
-
-**Readout:** $z = \sum_{\ell} [\max_i h_i^{\ell} \,\|\, \mathrm{mean}_i h_i^{\ell}]$, followed by two linear layers with ReLU (CL).
-
-**Changes:**
-1. **Input in three branches:**
-
-   $$h_i^{0} = \mathrm{BN}\big(W_v\,\mathrm{BN}(x_i) + m_i\,(W_c\,t_i + o)\big)$$
-
-   - $x_i$ holds the 18 attributes.
-   - $t_i$ is the CLIP vector of the class, scaled by $\sqrt{512}$.
-   - $m_i \in \{0,1\}$ is the object flag.
-   - $o$ is a learned vector.
-   - $W_c$ has no bias, so background nodes and the plain RAG get no contribution.
-2. **Per-node normalization:** the LayerNorms inside the GatedGCN are computed per node. In the original code they pooled statistics over all graphs in the batch, so one image's output depended on the others.
-3. **Object-label head:** a second CL predicts the 60 object labels. The loss is $\mathcal{L} = \mathcal{L}_{CE} + \lambda\,\mathcal{L}_{BCE}$, with $\lambda = 1$ and a positive-class weight (negatives / positives, capped at 10).
-
-**Classes-only:** adds $W_k c$ to $z$, where $c$ is the 0/1 vector of the detected DIOR classes (2,688 parameters).
-
-**GCN:** three GCN layers with residual connections, with the same input and heads.
-
-### 8.6 Training and statistics
+### 7.3 Training and statistics
 - **Hyperparameters:**
   - Adam (β = 0.9, 0.98), lr 10⁻³, weight decay 3 × 10⁻⁶, batch 64, up to 300 epochs.
   - ReduceLROnPlateau on validation accuracy (patience 10), early stopping (patience 25), gradient-norm clipping at 5, state size 64.
@@ -288,9 +209,9 @@ The MLP has two linear layers, each followed by ReLU and BN.
   - Code: `scripts/analyze.py`.
 - **GPU nondeterminism:** PyG's neighborhood sum is not deterministic on GPU. The same seed trained twice gave 85.26% and 84.28% (pilot, RAG), so single runs are not compared; seeds and paired tests are.
 
-## 9. Visual examples
+## 8. Visual examples
 
-Panels from the visual inspection (section 8.3). Each row shows the detector boxes (green: became an object node; red: rejected), the U²-Net output inside each box, and the final E-RAG (object nodes in color, superpixel borders in yellow). The panels were drawn during the inspection, with confidence 0.5, so some low-score boxes appear that the final threshold (0.6) removes.
+Panels from the visual inspection (section 7.1). Each row shows the detector boxes (green: became an object node; red: rejected), the U²-Net output inside each box, and the final E-RAG (object nodes in color, superpixel borders in yellow). The panels were drawn during the inspection, with confidence 0.5, so some low-score boxes appear that the final threshold (0.6) removes.
 
 ### What the detector finds and misses
 
@@ -331,7 +252,7 @@ The same stadium in the five crop settings. With a 25% margin, U²-Net segments 
 
 *Pending: the same objects segmented by U²-Net and by SAM.*
 
-## 10. SAM masks (exploratory)
+## 9. SAM masks (exploratory)
 
 The U²-Net gave a good mask for only 42.9% of the correct boxes, so the Mask variant never tested a precise shape. The **SAM** variant (`s`) replaces U²-Net with SAM (ViT-H), prompted by the detected box, and keeps all other rules.
 
@@ -340,47 +261,22 @@ The U²-Net gave a good mask for only 42.9% of the correct boxes, so the Mask va
 - If the CIs contain zero, the Classes-only conclusion holds.
 - s − e measures the improvement of the mask itself.
 
-| Comparison | Whole test | With object nodes |
-|---|---|---|
-| s − i | *pending* | *pending* |
-| s − c | *pending* | *pending* |
-| s − e | *pending* | *pending* |
+SAM cuts far better: only 625 of its 21,924 object nodes (2.9%) fell back to the whole box, against 44.8% with U²-Net.
 
-*Pending: the results above, an inspection of the SAM masks on the same 154 correct boxes, the generation time, and a visual comparison with U²-Net.*
-
-## 11. How it was run
-
-Everything that needed a GPU ran on **Kaggle notebooks** (cloud) with **NVIDIA Tesla T4** GPUs. The visual inspection, the CLIP tables and the analyses ran locally, on CPU (WSL).
-
-| Step | Where | Notebook | Time |
+| Comparison | Whole test | With object nodes | Seeds (with object nodes) |
 |---|---|---|---|
-| Detector fine-tuning on DIOR (12 epochs) | Kaggle, T4 | `kaggle/01_finetune_detector.ipynb` | 3.2 h |
-| Pilot graphs (RAG, COCO, Mask, E-RAG; 23,000 images each) | Kaggle, T4 | `kaggle/02_gerar_grafos.ipynb` | 4.15 h |
-| Full RAG (83,586 new graphs; the pilot's 23,000 are reused) | Kaggle, CPU session | `kaggle/02_gerar_grafos.ipynb` | 5.35 h |
-| Full E-RAG graphs (83,586 new) | Kaggle, T4 | `kaggle/02_gerar_grafos.ipynb` | 3.7 h (4.15 h session) |
-| Full Mask graphs (83,586 new) | Kaggle, T4 | `kaggle/02_gerar_grafos.ipynb` | 4.6 h (5.06 h session, plus 0.69 h to redo one failed image) |
-| Pilot training (17 runs) | Kaggle, T4 ×2 (one run per GPU) | `kaggle/03_treinar.ipynb` | 1.97 h |
-| Pilot studies (GCN, λ = 0, 150/250 superpixels) | Kaggle, T4 ×2 | `kaggle/04_estudos_piloto.ipynb` | ≈ 6.5 h |
-| Final training (5 variants × 5 seeds) | Kaggle, T4 ×2 | `kaggle/03_treinar.ipynb` | ≈ 1 h per run |
-| SAM pilot | Kaggle, T4 | `kaggle/05_sam_piloto.ipynb` | *pending* |
+| s − i | +0.11 [−0.41, +0.63] | +0.17 [−0.58, +0.92] | 2 +, 1 − |
+| s − c | −0.47 [−1.00, +0.06] | −0.22 [−1.01, +0.60] | 1 +, 1 −, 1 tie |
+| s − e | −0.26 [−0.79, +0.26] | +0.72 [−0.27, +1.71] | + in 3 of 3 |
+| s − a | +1.65 [+0.97, +2.31] | +6.06 [+4.54, +7.61] | + in 3 of 3 |
 
-**Cost per image** (one worker):
+**Result:** the CIs of s − i and s − c contain zero, so **the Classes-only conclusion holds**: even a precise shape adds no measurable information beyond knowing which objects are present. The SAM mask may improve on U²-Net (s − e positive in all seeds on images with object nodes), but the CI crosses zero. In images *without* object nodes, where s and e receive the same graph, s − e is −0.69 [−1.33, −0.03]: differences of this size are within the run-to-run noise of the pilot.
 
-| Step | Time |
-|---|---|
-| RAG | 0.59 s |
-| Detector | +0.06 s |
-| U²-Net | +0.01 s |
-| Training epoch (pilot, BRMv2) | ≈ 6 s |
-| Training epoch (full, BRMv2) | ≈ 27 s |
-| Inference | ≈ 0.2 ms per graph |
+Generation: 6.7 h for 23,000 graphs on one T4 (SAM adds ≈ 0.7 s per image), no failures. Notebook: `kaggle/05_sam_piloto.ipynb`; tables: `resultados/analise_sam/`.
 
-**Environment:** Python 3.11, torch 2.4.1 (CUDA 12.1), torch-geometric 2.8.1, torch-scatter 2.1.2, numpy 1.26.4, scipy 1.17.1, scikit-learn 1.9.1. `kaggle/setup.sh` creates this environment inside the notebook.
+## 10. How it was run
 
-**Kaggle notes:**
-- A session lasts at most 12 h, so every step is resumable: finished items are skipped and the rest restarts.
-- Weights and graphs go in as private datasets, checked by sha256.
-- Provenance (commits, hashes, splits) for each run: `doc/Procedencia_dos_dados.md`.
+**Environment:** everything that needed a GPU ran on Kaggle notebooks (NVIDIA Tesla T4); the visual inspection, the CLIP tables and the analyses ran locally, on CPU. Python 3.11, torch 2.4.1 (CUDA 12.1), torch-geometric 2.8.1, torch-scatter 2.1.2, numpy 1.26.4, scipy 1.17.1, scikit-learn 1.9.1. `kaggle/setup.sh` creates this environment inside the notebook; provenance of each run: `doc/Procedencia_dos_dados.md`.
 
 **Running it:**
 
@@ -401,7 +297,7 @@ bash shell/test.sh                   # metrics and tables in resultados/
 
 Variables such as `CONFIGS`, `SUBSET` and `EXTRA` choose what to run (examples at the top of each script). Failures go to `falhas.txt`.
 
-## 12. Repository
+## 11. Repository
 
 | Folder | Contents |
 |---|---|
@@ -428,6 +324,6 @@ Variables such as `CONFIGS`, `SUBSET` and `EXTRA` choose what to run (examples a
 - **CLIP:** Radford et al., 2021.
 - **Datasets:** MLRSNet (Qi et al., 2020), DIOR (Li et al., 2020).
 
-**Citation:** the BibTeX entry will be added after the IGARSS 2027 review.
+**Citation:** the BibTeX entry will be added once the paper is published.
 
 **Contact:** joaopedrodemelomurta@gmail.com

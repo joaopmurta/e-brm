@@ -1319,6 +1319,186 @@ brm_subset_500_N50_j_lam1_seed1,j,brm,1,trees,2935,0.9543,0.8812
 brm_subset_500_N50_j_lam1_seed1,j,brm,1,water,1187,0.9107,0.8188
 brm_subset_500_N50_j_lam1_seed1,j,brm,1,wetland,130,0.775,0.7014
 brm_subset_500_N50_j_lam1_seed1,j,brm,1,wind turbine,99,0.9982,0.9655
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,airplane,118,0.9716,0.8309
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,airport,127,0.7993,0.7143
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,bare soil,1662,0.8182,0.7381
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,baseball diamond,100,0.9801,0.9645
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,basketball court,130,0.8756,0.7748
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,beach,100,0.9931,0.9463
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,bridge,117,0.8247,0.7184
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,buildings,2173,0.9541,0.881
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,cars,1386,0.9168,0.8275
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,chaparral,250,0.97,0.8902
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,cloud,100,0.9442,0.8762
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,containers,100,0.9792,0.951
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,crosswalk,108,0.7469,0.6552
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,dense residential area,99,0.978,0.9135
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,desert,100,0.989,0.951
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,dock,98,0.9667,0.9038
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,factory,115,0.7707,0.7
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,field,613,0.8579,0.7313
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,football field,40,0.3787,0.4677
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,forest,150,0.8866,0.806
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,freeway,100,0.9346,0.8571
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,golf course,97,0.9426,0.8374
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,grass,2086,0.905,0.816
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,greenhouse,100,0.9744,0.93
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,gully,99,0.7933,0.6884
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,habor,98,0.9666,0.9038
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,intersection,100,0.8378,0.744
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,island,100,0.9777,0.9126
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,lake,100,0.9223,0.8365
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,mobile home,100,0.965,0.9231
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,mountain,212,0.936,0.8016
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,overpass,105,0.8014,0.7037
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,park,100,0.8082,0.7192
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,parking lot,290,0.6585,0.568
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,parkway,100,0.8265,0.757
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,pavement,2361,0.984,0.9338
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,railway,184,0.8095,0.715
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,railway station,100,0.6726,0.5701
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,river,99,0.91,0.8113
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,road,1555,0.911,0.8204
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,roundabout,100,0.7945,0.7245
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,runway,103,0.8664,0.7456
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,sand,449,0.9715,0.9016
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,sea,200,0.9875,0.9392
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,ships,160,0.7979,0.6378
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,snow,137,0.918,0.7823
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,snowberg,100,0.9475,0.8667
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,sparse residential area,100,0.9647,0.8696
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,stadium,100,0.9109,0.8111
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,swimming pool,254,0.9107,0.7624
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,tanks,100,0.9812,0.951
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,tennis court,99,0.9127,0.8416
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,terrace,95,0.9297,0.8246
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,track,150,0.8633,0.7781
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,trail,540,0.7417,0.6643
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,transmission tower,100,0.9203,0.8629
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,trees,2935,0.9553,0.8769
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,water,1187,0.9138,0.8147
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,wetland,130,0.7212,0.6338
+brm_subset_500_N50_s_lam1_seed58,s,brm,58,wind turbine,99,0.9912,0.9798
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,airplane,118,0.9704,0.8606
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,airport,127,0.7635,0.7324
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,bare soil,1662,0.8345,0.761
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,baseball diamond,100,0.9787,0.9548
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,basketball court,130,0.8474,0.7609
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,beach,100,0.9845,0.9538
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,bridge,117,0.8331,0.7611
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,buildings,2173,0.9558,0.8808
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,cars,1386,0.9122,0.8237
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,chaparral,250,0.972,0.9045
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,cloud,100,0.9382,0.8889
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,containers,100,0.993,0.9641
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,crosswalk,108,0.7375,0.6838
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,dense residential area,99,0.9757,0.8991
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,desert,100,0.9928,0.9655
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,dock,98,0.974,0.9548
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,factory,115,0.7601,0.7124
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,field,613,0.8705,0.7658
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,football field,40,0.4352,0.4464
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,forest,150,0.8753,0.7843
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,freeway,100,0.9247,0.8866
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,golf course,97,0.9372,0.8763
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,grass,2086,0.9124,0.8299
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,greenhouse,100,0.9605,0.9064
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,gully,99,0.8084,0.7778
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,habor,98,0.9742,0.9548
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,intersection,100,0.8429,0.767
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,island,100,0.9873,0.949
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,lake,100,0.9344,0.8788
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,mobile home,100,0.9621,0.9026
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,mountain,212,0.9551,0.8577
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,overpass,105,0.8033,0.7523
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,park,100,0.8096,0.7184
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,parking lot,290,0.6726,0.5801
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,parkway,100,0.8104,0.7411
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,pavement,2361,0.9832,0.9347
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,railway,184,0.7757,0.6987
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,railway station,100,0.6698,0.6169
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,river,99,0.9084,0.8571
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,road,1555,0.9035,0.816
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,roundabout,100,0.8198,0.75
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,runway,103,0.8607,0.7882
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,sand,449,0.9812,0.9298
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,sea,200,0.9847,0.9442
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,ships,160,0.8014,0.7043
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,snow,137,0.946,0.8671
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,snowberg,100,0.9531,0.9126
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,sparse residential area,100,0.9654,0.91
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,stadium,100,0.8748,0.8421
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,swimming pool,254,0.9211,0.7937
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,tanks,100,0.9663,0.94
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,tennis court,99,0.9049,0.8614
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,terrace,95,0.8977,0.8526
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,track,150,0.8625,0.7974
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,trail,540,0.7551,0.6986
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,transmission tower,100,0.9283,0.8342
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,trees,2935,0.9575,0.8835
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,water,1187,0.9171,0.8107
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,wetland,130,0.7511,0.6622
+brm_subset_500_N50_s_lam1_seed1,s,brm,1,wind turbine,99,0.9951,0.98
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,airplane,118,0.9774,0.8971
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,airport,127,0.7847,0.7329
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,bare soil,1662,0.826,0.751
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,baseball diamond,100,0.9728,0.9697
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,basketball court,130,0.8855,0.7687
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,beach,100,0.9873,0.96
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,bridge,117,0.8295,0.71
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,buildings,2173,0.9566,0.8874
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,cars,1386,0.9089,0.8187
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,chaparral,250,0.9662,0.8941
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,cloud,100,0.9304,0.8878
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,containers,100,0.9843,0.9697
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,crosswalk,108,0.7602,0.7013
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,dense residential area,99,0.9818,0.9202
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,desert,100,0.9844,0.9608
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,dock,98,0.9543,0.899
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,factory,115,0.7667,0.685
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,field,613,0.8706,0.764
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,football field,40,0.4049,0.4898
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,forest,150,0.8805,0.7864
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,freeway,100,0.9312,0.8632
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,golf course,97,0.9506,0.9082
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,grass,2086,0.9168,0.8341
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,greenhouse,100,0.9772,0.9286
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,gully,99,0.768,0.7291
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,habor,98,0.9541,0.899
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,intersection,100,0.8645,0.7941
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,island,100,0.9801,0.9171
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,lake,100,0.9349,0.8571
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,mobile home,100,0.9777,0.9347
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,mountain,212,0.9533,0.8879
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,overpass,105,0.8143,0.7421
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,park,100,0.8254,0.75
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,parking lot,290,0.683,0.6077
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,parkway,100,0.8237,0.7423
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,pavement,2361,0.985,0.9334
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,railway,184,0.8195,0.7619
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,railway station,100,0.6659,0.6528
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,river,99,0.862,0.81
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,road,1555,0.9111,0.8205
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,roundabout,100,0.8409,0.77
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,runway,103,0.8956,0.8169
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,sand,449,0.9705,0.9165
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,sea,200,0.986,0.94
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,ships,160,0.8114,0.6834
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,snow,137,0.9227,0.8369
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,snowberg,100,0.9474,0.878
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,sparse residential area,100,0.9836,0.9135
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,stadium,100,0.905,0.82
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,swimming pool,254,0.9048,0.7884
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,tanks,100,0.9734,0.96
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,tennis court,99,0.9191,0.8763
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,terrace,95,0.9502,0.8783
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,track,150,0.8667,0.7806
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,trail,540,0.7696,0.7
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,transmission tower,100,0.9374,0.8923
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,trees,2935,0.9563,0.8848
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,water,1187,0.9195,0.8209
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,wetland,130,0.7703,0.6667
+brm_subset_500_N50_s_lam1_seed16,s,brm,16,wind turbine,99,0.9945,0.98
 brm_subset_500_N50_i3_lam1_seed58,i3,brm,58,airplane,118,0.9536,0.8814
 brm_subset_500_N50_i3_lam1_seed58,i3,brm,58,airport,127,0.7684,0.7239
 brm_subset_500_N50_i3_lam1_seed58,i3,brm,58,bare soil,1662,0.8202,0.7408
