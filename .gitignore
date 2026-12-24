@@ -8,7 +8,9 @@ data/cache/
 data/clip_referencia/
 runs/
 runs_gcn/
-resultados/
+# resultados: as análises (tabelas e figuras) entram; predições e logs de treino, não
+resultados/preds/
+resultados/train_logs/
 falhas.txt
 
 # BRMv2 (código de terceiros, de João Pedro Batisteli): usado localmente, fora do repositório público

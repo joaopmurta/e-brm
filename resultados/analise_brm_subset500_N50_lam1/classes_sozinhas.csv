@@ -1,0 +1,7 @@
+entrada,fatia,n_imagens,acuracia
+classes detectadas (c),todas,4580,23.38
+classes detectadas (c),com nó-objeto,1384,70.38
+classes detectadas (c),sem nó-objeto,3196,3.04
+rótulos verdadeiros (60),todas,4580,98.91
+rótulos verdadeiros (60),com nó-objeto,1384,98.99
+rótulos verdadeiros (60),sem nó-objeto,3196,98.87

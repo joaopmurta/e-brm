@@ -1,0 +1,3 @@
+config_id,grafos_de,acc_teste_media,ganho_sobre_a,geracao_s_por_imagem,geracao_rag_s,geracao_detector_s,geracao_u2net_s,geracao_dataset_completo_h_1_worker,kb_por_grafo,n_params,treino_min_media,treino_s_por_epoca,inferencia_ms_por_imagem
+a,a,0.7629,0.0,0.5863,0.5863,0.0,0.0,17.36,17.0,107534,9.64,3.71,0.185
+i,i,0.8028,0.0399,0.7962,0.5863,0.0598,0.0,23.57,16.8,140366,10.26,3.91,0.216

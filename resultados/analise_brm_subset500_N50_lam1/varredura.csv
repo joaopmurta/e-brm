@@ -1,0 +1,3 @@
+hipotese,medida,esperado,valor,ic95_inf,ic95_sup,p_bootstrap
+H2,"ganho de i sobre a em 250, menos o ganho em 50",< 0,-0.0002,-0.0082,0.0079,0.9722
+H1,"(250 - 50) em objeto pequeno menos (250 - 50) em objeto grande, config i",> 0,-0.0056,-0.0265,0.0153,0.6024

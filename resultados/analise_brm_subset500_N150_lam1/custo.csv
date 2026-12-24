@@ -1,0 +1,3 @@
+config_id,grafos_de,acc_teste_media,ganho_sobre_a,n_params,treino_min_media,treino_s_por_epoca,inferencia_ms_por_imagem
+a,a,0.8619,0.0,285646,25.41,9.73,0.354
+i,i,0.8679,0.006,318478,19.87,9.79,0.369

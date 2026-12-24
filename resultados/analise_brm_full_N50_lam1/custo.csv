@@ -1,0 +1,6 @@
+config_id,grafos_de,acc_teste_media,ganho_sobre_a,geracao_s_por_imagem,geracao_rag_s,geracao_detector_s,geracao_u2net_s,geracao_dataset_completo_h_1_worker,kb_por_grafo,n_params,treino_min_media,treino_s_por_epoca,inferencia_ms_por_imagem
+a,a,0.9146,0.0,0.5863,0.5863,0.0,0.0,17.36,17.0,285646,75.03,27.02,0.167
+c,a,0.9242,0.0096,0.5863,0.5863,0.0,0.0,17.36,17.0,288334,62.76,26.91,0.163
+e,e,0.9235,0.0089,0.877,0.5863,0.0753,0.0093,25.97,16.9,318478,63.59,28.1,0.189
+g,i,0.9221,0.0075,0.7962,0.5863,0.0598,0.0,23.57,16.8,318478,63.48,27.89,0.175
+i,i,0.9228,0.0082,0.7962,0.5863,0.0598,0.0,23.57,16.8,318478,62.11,28.09,0.177

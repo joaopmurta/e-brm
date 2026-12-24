@@ -1,0 +1,6 @@
+semente,n_imagens,i_acerta_sonda_erra,sonda_acerta_i_erra,as_duas_erram,erros_da_sonda,erros_da_i,fracao_dos_erros_da_sonda_que_a_i_acerta
+1,21297,802,1195,486,1288,1681,62.3
+16,21297,774,1157,514,1288,1671,60.1
+20,21297,793,1123,495,1288,1618,61.6
+58,21297,791,1114,497,1288,1611,61.4
+123,21297,783,1135,505,1288,1640,60.8
